@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>💘 Batoot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background:linear-gradient(135deg,#ffd6e8,#ffeaf4);
+  color:#5a0033;
+  direction:rtl;
+  overflow-x:hidden;
+}
+
+/* Login */
+#login{
+  display:flex;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  padding:10px;
+}
+.card{
+  background:#ffffffcc;
+  padding:30px;
+  border-radius:25px;
+  text-align:center;
+  width:90%;
+  max-width:350px;
+  box-shadow:0 10px 40px rgba(255,105,180,.3);
+}
+input{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:1px solid #ffc0cb;
+  border-radius:15px;
+  font-size:16px;
+}
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:25px;
+  background:#ff8fcf;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* Opening */
+#opening{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ffc1da,#ffe6f2);
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  z-index:1000;
+}
+#opening h1{
+  position:relative;
+  z-index:2;
+  font-size:25px;
+  text-align:center;
+  padding:0 20px;
+}
+
+/* Floating hearts for opening */
+.floatHeart{
+  position:absolute;
+  bottom:-20px;
+  font-size:22px;
+  opacity:.6;
+  animation-name: floatUpPulse;
+  animation-timing-function: linear;
+}
+@keyframes floatUpPulse {
+  0% { transform:translateY(0) scale(0.5); opacity:1; }
+  50% { transform:translateY(-50vh) scale(1); opacity:0.7; }
+  100% { transform:translateY(-100vh) scale(1.2); opacity:0; }
+}
+
+/* Site */
+#site{display:none;padding:15px;}
+
+.profile{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-bottom:25px;
+}
+.profile img{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid #ff8fcf;
+  margin-bottom:10px;
+}
+.profile div{
+  font-size:22px;
+  font-weight:bold;
+  text-align:center;
+}
+
+.counterBox{
+  margin:0 auto 20px;
+  width:90%;
+  max-width:350px;
+  text-align:center;
+  padding:20px;
+  border:2px solid #ffb6d9;
+  border-radius:18px;
+  background:#fff0f7;
+  font-size:16px;
+  font-weight:bold;
+}
+
+/* Gallery */
+.galleryTitle{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:10px;
+  flex-direction:column;
+  margin:20px 0;
+}
+.galleryTitle h3{
+  margin:0;
+  align-self:flex-start;
+}
+.galleryTitle .actionRow{
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+  width:100%;
+  margin-top:5px;
+}
+
+.gallery{
+  display:flex;
+  gap:20px;
+  overflow-x:auto;
+  padding-bottom:10px;
+}
+
+.photoBox{
+  min-width:220px;
+  max-width:280px;
+  padding:10px;
+  border:2px solid #ffc0cb;
+  border-radius:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#fff;
+  flex-direction:column;
+  flex-shrink:0;
+}
+.photoBox img, .photoBox video{
+  width:100%;
+  height:auto;
+  object-fit:cover;
+  border-radius:15px;
+  margin-bottom:8px;
+}
+
+/* Love button pulse */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+.addBtn{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  font-size:28px;
+  background:linear-gradient(145deg,#ff9ad5,#ff6fcf);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 5px 15px rgba(255,105,180,.4);
+  transition:.3s;
+  cursor:pointer;
+  animation: pulse 1s infinite;
+}
+.addBtn:hover{
+  transform:scale(1.1) rotate(10deg);
+}
+
+/* Sections */
+.section{
+  margin:40px 0;
+  padding:20px;
+  background:#fff0f7;
+  border-radius:20px;
+}
+
+/* شريط الموسيقى والصور متجاوب */
+.songBox{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+.songBox img{
+  width:80px;
+  height:80px;
+  border-radius:10px;
+  object-fit:cover;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+.songBox .songInfo{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  flex:1;
+}
+.songBox audio {
+  width: 100%;
+  max-width: 500px;
+  height: 45px;
+  border-radius: 10px;
+  outline: none;
+  transition: opacity 0.5s ease;
+}
+.songBox #songTitle {
+  transition: opacity 0.5s ease;
+}
+
+/* كل فقاعه بحبك */
+.loveBubble{
+  position:fixed;
+  background: rgba(255,182,193,0.4); /* وردي شفاف */
+  border: 2px solid #ff99cc;
+  border-radius:15px;
+  padding:5px 12px;
+  font-size:20px;
+  font-weight:bold;
+  color:#ff4da6;
+  box-shadow:0 0 10px rgba(255,105,180,0.5);
+  white-space:nowrap;
+  pointer-events:none;
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="card">
+    <h2>Login</h2>
+    <input id="user" placeholder="Username">
+    <input id="pass" type="password" placeholder="Password">
+    <button onclick="login()">دخول</button>
+  </div>
+</div>
+
+<div id="opening">
+  <h1>كل عيد حب وانتي حبيبتي ❤️</h1>
+</div>
+
+<div id="site">
+
+  <div class="profile">
+    <img src="profile.jpg" alt="صورة البروفايل">
+    <div>رنوشہتِي 💫 ♥️ 🦋</div>
+  </div>
+
+  <div class="counterBox" id="counter"></div>
+
+  <div class="galleryTitle">
+    <div class="actionRow">
+      <span style="font-size:18px; font-weight:bold;">اضغطي هنا ينور عيني</span>
+      <button class="addBtn" onclick="showLove()">❤️</button>
+    </div>
+    <h3 style="margin-left:0; align-self:flex-start;">✨ Memories</h3>
+  </div>
+
+  <div class="gallery" id="gallery">
+    <div class="photoBox"><img src="photo1.jpg"><div>اول مره مسكت ايدك فيها دي كان شعور حلوووو اوووووي وكنت مبسوط جداً ♥️.</div></div>
+    <div class="photoBox"><img src="photo2.jpg">من اكتر الصور اللي بحب أشوفها يومياً قبل م انام وبحبها اوووووووووووي ♥️👀<div></div></div>
+    <div class="photoBox"><img src="photo3.jpg"><div>الصورة دي كمان بحب أشوفها كتييييير ♥️♥️♥️♥️👀</div></div>
+    <div class="photoBox"><img src="photo4.jpg"><div>دي بق صورة ف حته تانية خالص بحب اشوفهالك كتير مؤخراً 🥰❤️</div></div>
+    <div class="photoBox"><img src="photo5.jpg"><div>طرررررش ي ملكة 👸♥️👀</div></div>
+    <div class="photoBox"><img src="photo6.jpg"><div>بصي هو أنا اصلاً كل صورك بتعجبني وف صور كتير يومياً قبل م انام ادخل أتفرج عليها وابوسها وأخرج انام ودي منهم برضوا ♥️♥️♥️👀😂</div></div>
+    </div>
+
+  <div class="section">
+    <h3>🎵 Fav Songs</h3>
+    <div class="songBox">
+      <img src="cover1.jpg" id="songCover" alt="صورة الأغنية">
+      <div class="songInfo">
+        <div id="songTitle" style="font-weight:bold;">Eid Al Hob</div>
+        <audio controls id="audioPlayer" src="song1.mp3"></audio>
+        <button onclick="nextSong()" style="margin-top:10px; padding:8px 15px; border:none; border-radius:8px; background:#ff8fcf; color:#fff; cursor:pointer;">
+          تبديل الأغنية 🎵
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>💕 To My Heart </h3>
+    <p> صفقةٌ لا تُربَطُ بموسم… بل تمتدُّ إلى نهايةِ العُمر 💍❤️</p>
+  </div>
+
+</div>
+
+<script>
+const USERNAME="Ranosh";
+const PASSWORD="22/11";
+
+function login(){
+  const userInput = document.getElementById('user').value;
+  const passInput = document.getElementById('pass').value;
+
+  if(userInput === USERNAME && passInput === PASSWORD){
+    document.getElementById('login').style.display='none';
+    startOpening();
+  } else {
+    alert("غلط ينور عيني تعالي اديكي الباس الصح🥰");
+  }
+}
+
+// شاشة الافتتاحية مع قلوب
+function startOpening(){
+  const opening=document.getElementById('opening');
+  opening.style.display='flex';
+
+  for(let i=0;i<75;i++){
+    let heart=document.createElement('div');
+    heart.className='floatHeart';
+    heart.style.left=Math.random()*100+'%';
+    heart.innerHTML='💗';
+    heart.style.fontSize = (20 + Math.random()*50) + 'px';
+    heart.style.animationDuration=(5+Math.random()*4)+'s';
+    opening.appendChild(heart);
+  }
+
+  setTimeout(()=>{
+    opening.style.display='none';
+    document.getElementById('site').style.display='block';
+    document.querySelectorAll('#opening .floatHeart').forEach(h=>h.remove());
+  },4000);
+}
+
+// العد التنازلي
+function updateCounter(){
+  const target=new Date('2023-11-20T00:00:00');
+  const now=new Date();
+  const diff=target-now;
+  const d=Math.floor(diff/(1000*60*60*24));
+  const h=Math.floor(diff/(1000*60*60))%24;
+  const m=Math.floor(diff/(1000*60))%60;
+  const s=Math.floor(diff/(1000))%60;
+  document.getElementById('counter').innerText=`${d} يوم ${h} ساعة ${m} دقيقة ${s} ثانية ❤️`;
+}
+setInterval(updateCounter,1000);
+updateCounter();
+
+// فقاعات الحب
+function showLove(){
+  for(let i=0;i<80;i++){
+    const bubble = document.createElement('div');
+    bubble.className = 'loveBubble';
+    bubble.innerText = 'بحبك 💕';
+    bubble.style.left = Math.random()*(window.innerWidth-120)+'px';
+    bubble.style.top = Math.random()*(window.innerHeight-40)+'px';
+    document.body.appendChild(bubble);
+
+    bubble.animate([
+      { transform: 'translateY(1)', opacity:0 },
+      { transform: `translateY(-${50 + Math.random()*100}px)`, opacity:0 }
+    ], { duration: 1000 + Math.random()*5000, easing: 'ease-out' });
+
+    setTimeout(()=>{ bubble.remove(); }, 5000 + Math.random()*500);
+  }
+}
+
+// ----- Songs -----
+const songs = [
+  { title: "El-Hob Gany", src: "song1.mp3", cover: "cover1.jpg" },
+  { title: "M3ayaa", src: "song2.mp3", cover: "cover2.jpg" },
+  { title: "Tmally M3ak", src: "song3.mp3", cover: "cover3.jpg" },
+  { title: "Khalik M3aya", src: "song4.mp3", cover: "cover4.jpg" },
+  { title: "Matet3wadsh", src: "song5.mp3", cover: "cover5.jpg" },
+];
+
+let currentSong = 0;
+
+function nextSong(){
+  const audio = document.getElementById("audioPlayer");
+  const title = document.getElementById("songTitle");
+  const cover = document.getElementById("songCover");
+
+  // تحريك الصورة للخارج
+  cover.style.transition = "transform 0.5s ease, opacity 0.5s ease";
+  cover.style.transform = "translateX(-100%)";
+  cover.style.opacity = "0";
+  title.style.opacity = "0";
+  audio.style.opacity = "0";
+
+  setTimeout(()=>{
+    currentSong = (currentSong + 1) % songs.length;
+
+    // تغيير المصادر قبل العودة
+    audio.src = songs[currentSong].src;
+    cover.src = songs[currentSong].cover;
+    title.innerText = songs[currentSong].title;
+
+    // مباشرة نحرك الصورة من اليمين
+    cover.style.transition = "none";
+    cover.style.transform = "translateX(100%)";
+    cover.style.opacity = "1";
+
+    // إعادة الانتقال بسلاسة
+    setTimeout(()=>{
+      cover.style.transition = "transform 0.5s ease, opacity 0.5s ease";
+      cover.style.transform = "translateX(0)";
+      title.style.opacity = "1";
+      audio.style.opacity = "1";
+      audio.play();
+    },50);
+
+  },500);
+}
+</script>
+
+</body>
+</html>
